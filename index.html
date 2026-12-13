@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="maroon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -143,23 +143,13 @@ body.opened #music{display:flex}
 
 
 /* themes */
-html[data-theme="maroon"]{--bg:#46101a;--paper:#561823;--ink:#f8e8cc;--muted:#dcbb8c;--gold:#e5b866;--rose-soft:#6a2431;--rose-deep:#f2aaa2;--hl:#f3c97a;--kumkum:#b3261e;--cover1:#5a1824;--cover2:#33080f;--lotus:saturate(1.1)}
+html[data-theme="maroon"]{color-scheme:dark;--bg:#46101a;--paper:#561823;--ink:#f8e8cc;--muted:#dcbb8c;--gold:#e5b866;--rose-soft:#6a2431;--rose-deep:#f2aaa2;--hl:#f3c97a;--kumkum:#b3261e;--cover1:#5a1824;--cover2:#33080f;--lotus:saturate(1.1)}
 html[data-theme="saffron"]{--bg:#fff0d2;--paper:#fffaf0;--ink:#5a2a0c;--muted:#8a5a30;--gold:#c77d0a;--rose-soft:#ffdfa4;--rose-deep:#c2410c;--hl:#b3261e;--kumkum:#c2410c;--cover1:#fffaf0;--cover2:#ffd998;--lotus:hue-rotate(48deg) saturate(1.25)}
 html[data-theme="emerald"]{--bg:#0e3b31;--paper:#154a3e;--ink:#f6ecd0;--muted:#cfc196;--gold:#e2ba5c;--rose-soft:#1e5c4c;--rose-deep:#f2cb80;--hl:#f2cb80;--kumkum:#a4262c;--cover1:#165044;--cover2:#082820;--lotus:saturate(1.05)}
 html[data-theme="starry"]{--bg:#181540;--paper:#241f56;--ink:#f4eaff;--muted:#bdb2e4;--gold:#f1c96c;--rose-soft:#332c6c;--rose-deep:#f5a9ca;--hl:#f7d97c;--kumkum:#c2185b;--cover1:#2a2468;--cover2:#100e2e;--lotus:saturate(1.1)}
 html[data-theme="starry"] body{background-image:radial-gradient(1.5px 1.5px at 12% 8%,#fff8,transparent),radial-gradient(1px 1px at 78% 14%,#fff9,transparent),radial-gradient(1.5px 1.5px at 40% 30%,#fff7,transparent),radial-gradient(1px 1px at 90% 44%,#fff8,transparent),radial-gradient(1.5px 1.5px at 22% 62%,#fff7,transparent),radial-gradient(1px 1px at 65% 78%,#fff9,transparent),radial-gradient(1.5px 1.5px at 8% 90%,#fff7,transparent);background-size:340px 520px}
 .lotus svg{filter:var(--lotus)}
 body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color .5s,border-color .5s}
-
-/* theme picker */
-#themeBtn{position:fixed;right:16px;bottom:76px;z-index:62;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);box-shadow:0 8px 22px -8px rgba(0,0,0,.5);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
-#themeBtn i{width:24px;height:24px;border-radius:50%;background:conic-gradient(#f4b6c6 0 25%,#e5b866 0 50%,#2b6a5a 0 75%,#3a2f86 0);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--gold)}
-#themePanel{position:fixed;right:16px;bottom:134px;z-index:62;background:var(--paper);border:1px solid var(--gold);border-radius:18px;padding:8px;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);display:none;min-width:210px}
-#themePanel.show{display:block}
-#themePanel button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:12px;padding:9px 10px;cursor:pointer;text-align:left;font-size:1.05rem;color:var(--ink)}
-#themePanel button:hover{background:var(--rose-soft)}
-#themePanel button[aria-checked="true"]{background:var(--rose-soft);font-weight:600}
-#themePanel .sw{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);flex:none}
 
 @media (min-width:700px){
   body{font-size:20px}
@@ -316,8 +306,6 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
   <div class="lotus" style="right:-48px;bottom:-30px;width:180px;animation-delay:-3s"><svg viewBox="0 0 200 260" style="transform:scaleX(-1)"><use href="#lotus"/></svg></div>
 </footer>
 
-<button id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change theme"><i></i></button>
-<div id="themePanel" role="radiogroup" aria-label="Theme"></div>
 <button id="music" type="button" aria-pressed="true" aria-label="Pause music"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 <script>
@@ -561,7 +549,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
   })();
   /* Music source, in order: SoundCloud player (SC_URL), a music.mp3 next to this page, then the built-in music. */
   var SC_URL='https://soundcloud.com/suhasini-chopra/chanakya-rishab-rikhiram-sharma';
-  var Cloud={w:null,ready:false,on:false,frame:null,synth:false,
+  var Cloud={w:null,ready:false,on:false,playing:false,frame:null,synth:false,
     init:function(){
       if(this.frame) return; var self=this;
       var f=document.createElement('iframe'); f.id='sc'; f.allow='autoplay'; f.title='Chanakya, Rishab Rikhiram Sharma, on SoundCloud';
@@ -572,6 +560,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
         try{
           self.w=window.SC.Widget(f);
           self.w.bind(window.SC.Widget.Events.READY,function(){ self.ready=true; if(self.synth){Music.stop();self.synth=false} if(self.on) self.w.play() });
+          self.w.bind(window.SC.Widget.Events.PLAY,function(){self.playing=true}); self.w.bind(window.SC.Widget.Events.PAUSE,function(){self.playing=false});
           self.w.bind(window.SC.Widget.Events.FINISH,function(){ if(self.on){self.w.seek(0);self.w.play()} });
         }catch(e){}
       };
@@ -590,42 +579,20 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
         if(SC_URL){ Cloud.on=true; Cloud.init(); if(Cloud.ready) Cloud.w.play(); return true }
         if(el){ el.play().catch(function(){}); return true } return Music.start() },
       stop:function(){ on=false; if(SC_URL){ Cloud.on=false; if(Cloud.ready) Cloud.w.pause() } if(el) el.pause(); Music.stop() },
+      nudge:function(){ if(on&&SC_URL&&Cloud.ready&&!Cloud.playing){ Cloud.w.play() } },
       hidden:function(){ Music.pauseHidden() },
       visible:function(){ if(el&&on) el.play().catch(function(){}); Music.resumeVisible() }
     };
   })();
   document.addEventListener('visibilitychange',function(){ document.hidden?Player.hidden():Player.visible() });
+  /* If the phone blocked autoplay, the first touch after opening starts the music. */
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){ document.addEventListener(ev,function(){ Player.nudge() },{passive:true}) });
   var mbtn=$('#music');
   function setMusicUI(on){mbtn.classList.toggle('on',on);mbtn.setAttribute('aria-pressed',on?'true':'false');mbtn.setAttribute('aria-label',on?'Pause music':'Play music')}
   mbtn.addEventListener('click',function(){
     if(Player.playing){Player.stop();setMusicUI(false)} else {setMusicUI(Player.start())}
   });
   setMusicUI(false);
-
-  /* ---------- themes ---------- */
-  var THEMES=[
-    {id:'',name:'Blush Lotus',a:'#fbefe7',b:'#e9a9ba'},
-    {id:'maroon',name:'Royal Maroon',a:'#46101a',b:'#e5b866'},
-    {id:'saffron',name:'Saffron Marigold',a:'#fff0d2',b:'#e8860c'},
-    {id:'emerald',name:'Emerald Gold',a:'#0e3b31',b:'#e2ba5c'},
-    {id:'starry',name:'Starry Night',a:'#181540',b:'#f1c96c'}
-  ];
-  var tp=$('#themePanel'), tb=$('#themeBtn'), curTheme='';
-  function applyTheme(id,save){
-    curTheme=id; if(id) document.documentElement.setAttribute('data-theme',id); else document.documentElement.removeAttribute('data-theme');
-    Array.prototype.forEach.call(tp.children,function(b){b.setAttribute('aria-checked',b.dataset.id===id?'true':'false')});
-    if(save){try{localStorage.setItem('invite-theme',id)}catch(e){}}
-  }
-  THEMES.forEach(function(t){
-    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','radio'); b.dataset.id=t.id;
-    b.innerHTML='<span class="sw" style="background:linear-gradient(135deg,'+t.a+' 50%,'+t.b+' 50%)"></span>'+t.name;
-    b.addEventListener('click',function(){applyTheme(t.id,true)});
-    tp.appendChild(b);
-  });
-  tb.addEventListener('click',function(e){e.stopPropagation();var o=tp.classList.toggle('show');tb.setAttribute('aria-expanded',o?'true':'false')});
-  document.addEventListener('click',function(e){if(!tp.contains(e.target)){tp.classList.remove('show');tb.setAttribute('aria-expanded','false')}});
-  var saved=''; try{saved=localStorage.getItem('invite-theme')||''}catch(e){}
-  applyTheme(THEMES.some(function(t){return t.id===saved})?saved:'',false);
 
   /* ---------- open cover ---------- */
   var cover=$('#cover');
