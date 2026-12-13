@@ -132,6 +132,7 @@ footer .thanks{font-style:italic;font-size:1.2rem;max-width:21em;margin:0 auto 1
 /* music */
 #music{position:fixed;right:16px;bottom:16px;z-index:60;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);box-shadow:0 8px 22px -8px rgba(94,54,36,.5);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
 body.opened #music{display:flex}
+#sc{position:fixed;left:12px;bottom:12px;width:calc(100% - 84px);max-width:420px;height:86px;border:0;border-radius:12px;z-index:59;box-shadow:0 8px 22px -8px rgba(94,54,36,.5)}
 #music .bars{display:flex;align-items:flex-end;gap:3px;height:20px}
 #music .bars i{width:3px;height:6px;border-radius:2px;background:var(--kumkum)}
 #music.on .bars i{animation:eq 1s ease-in-out infinite}
@@ -535,17 +536,38 @@ body.opened #music{display:flex}
       resumeVisible:function(){ if(playing&&ac) ac.resume() }
     };
   })();
-  /* If a file named music.mp3 sits next to this page it plays instead of the built-in music. */
+  /* Music source, in order: SoundCloud player (SC_URL), a music.mp3 next to this page, then the built-in music. */
+  var SC_URL='https://soundcloud.com/suhasini-chopra/chanakya-rishab-rikhiram-sharma';
+  var Cloud={w:null,ready:false,on:false,frame:null,synth:false,
+    init:function(){
+      if(this.frame) return; var self=this;
+      var f=document.createElement('iframe'); f.id='sc'; f.allow='autoplay'; f.title='Chanakya, Rishab Rikhiram Sharma, on SoundCloud';
+      f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(SC_URL)+'&auto_play=true&hide_related=true&show_comments=false&show_teaser=false&visual=false';
+      document.body.appendChild(f); this.frame=f;
+      var sc=document.createElement('script'); sc.src='https://w.soundcloud.com/player/api.js';
+      sc.onload=function(){
+        try{
+          self.w=window.SC.Widget(f);
+          self.w.bind(window.SC.Widget.Events.READY,function(){ self.ready=true; if(self.synth){Music.stop();self.synth=false} if(self.on) self.w.play() });
+          self.w.bind(window.SC.Widget.Events.FINISH,function(){ if(self.on){self.w.seek(0);self.w.play()} });
+        }catch(e){}
+      };
+      document.head.appendChild(sc);
+      setTimeout(function(){ if(!self.ready && self.on){ self.synth=true; Music.start() } },9000);
+    }};
   var Player=(function(){
     var el=null,on=false;
-    try{ fetch('music.mp3',{method:'HEAD'}).then(function(r){
+    if(!SC_URL){ try{ fetch('music.mp3',{method:'HEAD'}).then(function(r){
       if(r.ok){ el=new Audio('music.mp3'); el.loop=true; el.volume=.85; if(on){Music.stop(); el.play().catch(function(){})} }
-    }).catch(function(){}) }catch(e){}
+    }).catch(function(){}) }catch(e){} }
     return {
       get playing(){return on},
-      start:function(){ on=true; if(el){ el.play().catch(function(){}); return true } return Music.start() },
-      stop:function(){ on=false; if(el) el.pause(); Music.stop() },
-      hidden:function(){ if(el&&on) el.pause(); Music.pauseHidden() },
+      start:function(){
+        on=true;
+        if(SC_URL){ Cloud.on=true; Cloud.init(); if(Cloud.ready) Cloud.w.play(); return true }
+        if(el){ el.play().catch(function(){}); return true } return Music.start() },
+      stop:function(){ on=false; if(SC_URL){ Cloud.on=false; if(Cloud.ready) Cloud.w.pause() } if(el) el.pause(); Music.stop() },
+      hidden:function(){ Music.pauseHidden() },
       visible:function(){ if(el&&on) el.play().catch(function(){}); Music.resumeVisible() }
     };
   })();
