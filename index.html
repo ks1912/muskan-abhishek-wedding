@@ -521,10 +521,6 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
     var FL=[[3,2,1],[5,4,3,2,1],[1,2,3,5,4,3],[4,3,4,2,1],[2,3,5,7,5,4,3],[3,4,5,4,3,2,1],[1,3,2,4,3,5]];
     function plan(){
       var now=ac.currentTime;
-      while(tanT<now+2.5){
-        var fr=[SA*.75,SA,SA,SA/2][tanI%4]; tanI++;
-        play(pluck(fr,4.5,.9992),fr,tanT,.42); tanT+=1.2;
-      }
       while(melT<now+2.5){
         if(mode==='sitar'){
           var starts=[1,2,3,5], idx=starts[Math.random()*4|0], n=5+(Math.random()*3|0), t=melT;
@@ -540,7 +536,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
           var ph=FL[Math.random()*FL.length|0], tt=melT, notes=ph.map(function(ix){return {f:SA*4*SEQ[ix],d:1.5+Math.random()*1.3}});
           bansuri(notes,tt,.13);
           var tot=0; notes.forEach(function(n){tot+=n.d});
-          melT=tt+tot+1+Math.random()*1.5; mode=Math.random()<.22?'sitar':'flute';
+          melT=tt+tot+.8+Math.random()*1.2; mode='flute';
         }
       }
     }
@@ -551,7 +547,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
         try{ac.resume()}catch(e){}
         if(playing) return true;
         playing=true; newBus(); var n=ac.currentTime;
-        tanT=n+.2; melT=n+3; mode='flute'; tanI=0; plan(); timer=setInterval(plan,500);
+        tanT=n+.2; melT=n+3; mode='flute'; tanI=0; /* flute only */ plan(); timer=setInterval(plan,500);
         master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value,n); master.gain.linearRampToValueAtTime(.95,n+3);
         return true;
       },
