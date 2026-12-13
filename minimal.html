@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muskan &amp; Abhishek ivory invitation</title>
+<meta name="claude:search" content="A modern, minimal Hindu wedding invitation for Muskan and Abhishek from the Sharma family. Guests tap a red wax seal to open it, then scroll a clean ivory page with sage-green line-art sprigs, huge names, a days-to-go count, and a vertical timeline of Mehendi, Starry Night, Haldi and the wedding with map and calendar links. Elegant, airy, editorial; also called a contemporary e-invite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single airy ivory column; huge italic names, hairline rules, sage line-art sprigs, and a vertical timeline with large date numerals. */
+:root{
+  --bg:#f7f2e8; --card:#fffdf8; --ink:#2c3a32; --muted:#6f7d73; --sage:#6f8a72; --sage-soft:#e3eadf; --gold:#b8924a; --line:#dcd2bd; --seal:#a4262c;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Jost','Helvetica Neue',Arial,sans-serif; --deva:'Noto Serif Devanagari','Nirmala UI',serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:4px}
+.wrap{max-width:600px;margin:0 auto;padding:0 26px;position:relative}
+.eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0}
+.hair{height:1px;background:var(--line);border:0;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:11px 22px;border-radius:2px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--sage);border-color:var(--sage)}
+.link{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--sage);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.link:hover{color:var(--ink)}
+.sprig{position:absolute;pointer-events:none;color:var(--sage);opacity:.8}
+
+/* cover with wax seal */
+#cover{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1s,visibility 0s 1s}
+#cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+#cover .t{font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1.1;margin:14px 0 30px;font-weight:400}
+#cover .t em{color:var(--sage)}
+#seal{width:116px;height:116px;border-radius:50%;border:0;cursor:pointer;position:relative;background:radial-gradient(circle at 35% 30%,#d4474b,var(--seal) 55%,#6e1317);box-shadow:0 10px 22px -6px rgba(110,19,23,.6),inset 0 -4px 8px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.25);color:#f9dfd8;font-family:var(--serif);font-style:italic;font-size:1.9rem;transition:transform .4s;animation:breathe 3s ease-in-out infinite}
+#seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(249,223,216,.55)}
+#seal:hover{transform:scale(1.05)}
+#seal:active{transform:scale(.95)}
+#cover.gone #seal{transform:scale(1.6);opacity:0}
+@keyframes breathe{0%,100%{box-shadow:0 10px 22px -6px rgba(110,19,23,.6),0 0 0 0 rgba(164,38,44,.3),inset 0 -4px 8px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.25)}50%{box-shadow:0 10px 22px -6px rgba(110,19,23,.6),0 0 0 14px rgba(164,38,44,0),inset 0 -4px 8px rgba(0,0,0,.25),inset 0 4px 6px rgba(255,255,255,.25)}}
+#cover .tap{margin-top:26px}
+#cover .snd{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* hero */
+.hero{padding:76px 0 56px;text-align:center;position:relative;overflow:hidden}
+.ganesh{font-family:var(--deva);font-size:1.15rem;color:var(--seal);margin:0 0 4px}
+.dear{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--sage);margin:18px 0 0}
+.dear:empty{display:none}
+.names{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(3.6rem,17vw,6rem);line-height:.98;margin:26px 0 8px;letter-spacing:-.01em}
+.names .amp{display:block;font-size:.5em;color:var(--sage);font-style:normal;margin:2px 0}
+.when{font-family:var(--serif);font-size:1.5rem;letter-spacing:.1em;margin:26px 0 4px}
+.lead{max-width:24em;margin:18px auto 0;color:var(--muted)}
+.toGo{display:inline-flex;align-items:baseline;gap:10px;margin:30px 0 0;padding:12px 24px;border:1px solid var(--line);border-radius:2px;background:var(--card)}
+.toGo b{font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.toGo span{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.hms{margin:10px 0 0;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.cta{margin-top:28px}
+
+/* timeline */
+section{padding:46px 0}
+h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:2rem;margin:0 0 6px;text-align:center}
+.tl{margin:40px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:34px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.day{position:relative;display:grid;grid-template-columns:70px 1fr;gap:18px;padding-bottom:44px}
+.day:last-child{padding-bottom:0}
+.num{position:relative;z-index:1;background:var(--bg);text-align:center;align-self:start;padding:2px 0 6px}
+.num b{display:block;font-family:var(--serif);font-weight:400;font-size:2.8rem;line-height:1}
+.num small{white-space:nowrap;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px 20px}
+.ev+.ev{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.ev h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.2;margin:0}
+.ev .time{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--seal);font-weight:500;margin:4px 0 8px}
+.ev q{display:block;quotes:none;font-family:var(--serif);font-style:italic;color:var(--muted);margin-bottom:12px}
+.place{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.place b{display:block;font-family:var(--serif);font-weight:500;font-size:1.1rem}
+.place span{font-size:.9rem;color:var(--muted)}
+
+/* closing */
+.close{text-align:center;background:var(--sage-soft);padding:64px 0 90px;position:relative;overflow:hidden}
+.close p.lead{margin-top:0}
+.family{font-family:var(--serif);font-style:italic;font-size:2.6rem;margin:6px 0 0;line-height:1.15}
+.parivar{font-family:var(--deva);color:var(--seal);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.status{min-height:1.4em;color:var(--sage);font-style:italic;margin:12px 0 0}
+
+/* music */
+#music{position:fixed;right:16px;bottom:16px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--card);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+body.opened #music{display:flex}
+#music .bars{display:flex;align-items:flex-end;gap:3px;height:18px}
+#music .bars i{width:2.5px;height:5px;background:var(--ink)}
+#music.on .bars i{animation:eq 1s ease-in-out infinite}
+#music.on .bars i:nth-child(2){animation-delay:-.4s}#music.on .bars i:nth-child(3){animation-delay:-.7s}#music.on .bars i:nth-child(4){animation-delay:-.2s}
+#music:not(.on)::after{content:"";position:absolute;width:28px;height:1.5px;background:var(--ink);transform:rotate(-45deg)}
+@keyframes eq{0%,100%{height:5px}50%{height:17px}}
+#sc{position:fixed;left:12px;bottom:12px;width:calc(100% - 84px);max-width:420px;height:86px;border:0;border-radius:4px;z-index:59}
+@media (min-width:700px){body{font-size:18px}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sprig" viewBox="0 0 120 220">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <path d="M60 216 C56 150 66 80 58 8"/>
+        <path d="M59 190 C34 182 22 164 20 142 C42 146 56 164 59 190Z"/>
+        <path d="M60 170 C86 162 98 142 100 120 C78 124 63 144 60 170Z"/>
+        <path d="M59 134 C36 126 26 108 24 88 C44 92 56 108 59 134Z"/>
+        <path d="M60 114 C84 106 94 88 96 68 C76 72 63 90 60 114Z"/>
+        <path d="M58 82 C40 74 32 60 30 44 C46 48 56 60 58 82Z"/>
+        <path d="M59 62 C78 54 86 40 88 26 C72 30 62 42 59 62Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="cover" role="dialog" aria-label="Wedding invitation">
+  <p class="eyebrow">The Sharma family invites you</p>
+  <h1 class="t">Muskan <em>&amp;</em> Abhishek</h1>
+  <button id="seal" type="button" aria-label="Open the invitation">M&middot;A</button>
+  <p class="eyebrow tap">Tap the seal to open</p>
+  <p class="snd">Best enjoyed with sound on</p>
+</div>
+
+<main>
+<header class="hero">
+  <svg class="sprig" style="left:-14px;top:70px;width:70px;transform:rotate(14deg)" viewBox="0 0 120 220"><use href="#sprig"/></svg>
+  <svg class="sprig" style="right:-14px;top:70px;width:70px;transform:scaleX(-1) rotate(14deg)" viewBox="0 0 120 220"><use href="#sprig"/></svg>
+  <div class="wrap">
+    <p class="ganesh">॥ श्री गणेशाय नमः ॥</p>
+    <p class="eyebrow">With the blessings of Lord Ganesha</p>
+    <p class="dear" id="dear"></p>
+    <h2 class="names" style="text-align:center;font-size:clamp(3.6rem,17vw,6rem);margin:26px 0 8px">Muskan <span class="amp">&amp;</span> Abhishek</h2>
+    <p class="eyebrow">Wedding celebrations</p>
+    <p class="when">13 · 14 · 15 February 2027</p>
+    <p class="lead">We cordially invite you to join the occasion of their joyous commitment.</p>
+    <div class="toGo" role="timer" aria-label="Days until the celebrations begin"><b id="cd">–</b><span id="cl">days to go</span></div>
+    <p class="hms" id="hms"></p>
+    <div class="cta"><a class="btn solid" id="saveAll" target="_blank" rel="noopener" href="#">Save the date</a></div>
+  </div>
+</header>
+
+<hr class="hair">
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow" style="text-align:center">Programme</p>
+    <h2>The celebrations</h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<footer class="close">
+  <svg class="sprig" style="left:-14px;bottom:-10px;width:80px;transform:rotate(-8deg)" viewBox="0 0 120 220"><use href="#sprig"/></svg>
+  <svg class="sprig" style="right:-14px;bottom:-10px;width:80px;transform:scaleX(-1) rotate(-8deg)" viewBox="0 0 120 220"><use href="#sprig"/></svg>
+  <div class="wrap">
+    <p class="lead">Your presence and blessings will make our celebrations even more special. We look forward to celebrating these beautiful moments with you!</p>
+    <p class="eyebrow" style="margin-top:34px">With love</p>
+    <p class="family">Sharma Family</p>
+    <p class="parivar">शर्मा परिवार</p>
+    <div class="row">
+      <a class="btn solid" id="saveAll2" target="_blank" rel="noopener" href="#">Save the date</a>
+      <a class="btn" id="shareWa" target="_blank" rel="noopener" href="#">Share</a>
+      <button class="btn" id="copyLink" type="button">Copy link</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+</footer>
+</main>
+
+<button id="music" type="button" aria-pressed="false" aria-label="Play music"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+
+<script>window.INVITE_SC_URL='https://soundcloud.com/suhasini-chopra/chanakya-rishab-rikhiram-sharma';</script>
+<script src="common.js"></script>
+<script src="music.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, I=window.Invite;
+  var g=I.guest(); if(g) $('#dear').textContent='Dear '+g+',';
+
+  I.countdown(function(t){
+    $('#cd').textContent=t.done?'0':t.d;
+    $('#cl').textContent=t.done?'The celebrations have begun':(t.d===1?'day to go':'days to go');
+    $('#hms').textContent=t.done?'':I.pad(t.h)+' h  '+I.pad(t.m)+' m  '+I.pad(t.s)+' s';
+  });
+  $('#saveAll').href=I.allUrl; $('#saveAll2').href=I.allUrl;
+
+  $('#tl').innerHTML=I.GROUPS.map(function(gp){
+    var d=+gp.label;
+    var evs=gp.events.map(function(ev){
+      return '<div class="ev"><h3>'+ev.name+'</h3><p class="time">'+ev.time+'</p><q>“'+ev.quote+'”</q>'
+        +'<a class="link" target="_blank" rel="noopener" href="'+I.slotUrl(ev,ev.slots[0],gp.loc)+'">Add to calendar</a></div>';
+    }).join('');
+    return '<article class="day"><div class="num"><b>'+d+'</b><small>Feb · '+I.weekday(d).slice(0,3)+'</small></div>'
+      +'<div class="card">'+evs+'<div class="place"><div><b>'+gp.loc.name+'</b><span>'+gp.loc.area+'</span></div>'
+      +'<a class="btn" target="_blank" rel="noopener" href="'+gp.loc.map+'">Directions</a></div></div></article>';
+  }).join('');
+
+  $('#shareWa').addEventListener('click',function(){this.href=I.shareLink()}); $('#shareWa').href=I.shareLink();
+  $('#copyLink').addEventListener('click',function(){I.copy(location.href.split('#')[0],$('#status'),'Invite link copied.')});
+
+  var mb=$('#music');
+  function ui(on){mb.classList.toggle('on',on);mb.setAttribute('aria-pressed',on?'true':'false');mb.setAttribute('aria-label',on?'Pause music':'Play music')}
+  mb.addEventListener('click',function(){ var M=window.InviteMusic; if(!M)return; if(M.playing){M.stop();ui(false)} else ui(M.start()) });
+  $('#seal').addEventListener('click',function(){
+    $('#cover').classList.add('gone'); document.body.classList.remove('locked'); document.body.classList.add('opened');
+    try{ ui(window.InviteMusic.start()) }catch(e){ ui(false) }
+    window.scrollTo(0,0);
+    setTimeout(function(){$('#cover').style.display='none'},1100);
+  });
+  $('#seal').focus({preventScroll:true});
+})();
+</script>
+</body>
+</html>
