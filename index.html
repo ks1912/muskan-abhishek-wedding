@@ -461,28 +461,28 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
 
   /* ---------- Indian classical music: tanpura drone, sitar and bansuri in raga Yaman ---------- */
   var Music=(function(){
-    /* Festive baraat-style wedding music made in the browser: dhol and tabla rhythm, shehnai and bansuri lead, harmonium drone. */
-    var ac,master,bus,playing=false,timer=null,nextT=0,step=0,bar=0,noiseBuf=null;
-    var BPM=112, S16=60/BPM/4, KEY=392;               // lead Sa = G4
-    var R={S:1,R:9/8,G:5/4,M:4/3,P:3/2,D:5/3,N:15/8,S2:2,R2:9/4,G2:5/2};
+    /* Krishna-bhajan style music made in the browser: flowing bansuri flute in raga Bhoopali, tabla (keherwa), manjira, harmonium drone. */
+    var ac,master,bus,playing=false,timer=null,nextT=0,step=0,bar=0,noiseBuf=null,prevF=0;
+    var BPM=96, S16=60/BPM/4, KEY=392;                  // flute Sa = G4
+    var R={S:1,R:9/8,G:5/4,P:3/2,D:5/3,S2:2,R2:9/4,G2:5/2};
     var BARS=[   // [step, degree, length in 16ths]
-      [[0,'S',2],[2,'G',2],[4,'P',3],[7,'G',1],[8,'R',2],[10,'G',2],[12,'S',4]],
-      [[0,'P',2],[2,'D',2],[4,'P',2],[6,'G',2],[8,'P',3],[11,'G',1],[12,'R',2],[14,'G',2]],
-      [[0,'G',2],[2,'P',2],[4,'D',2],[6,'S2',2],[8,'D',2],[10,'P',2],[12,'G',2],[14,'R',2]],
-      [[0,'S2',3],[3,'N',1],[4,'D',2],[6,'P',2],[8,'G',3],[11,'R',1],[12,'S',4]],
-      [[0,'S',1],[1,'R',1],[2,'G',2],[4,'G',1],[5,'P',1],[6,'D',2],[8,'P',2],[10,'G',2],[12,'R',1],[13,'G',1],[14,'S',2]],
-      [[0,'D',2],[2,'S2',2],[4,'R2',3],[7,'S2',1],[8,'D',2],[10,'P',2],[12,'G',2],[14,'P',2]]
+      [[0,'S',4],[4,'R',2],[6,'G',2],[8,'P',4],[12,'G',2],[14,'R',2]],
+      [[0,'G',3],[3,'P',1],[4,'D',4],[8,'P',2],[10,'G',2],[12,'R',2],[14,'S',2]],
+      [[0,'P',2],[2,'D',2],[4,'S2',4],[8,'D',2],[10,'P',2],[12,'G',4]],
+      [[0,'R',2],[2,'G',2],[4,'P',2],[6,'D',2],[8,'S2',3],[11,'D',1],[12,'P',4]],
+      [[0,'S2',4],[4,'D',2],[6,'P',2],[8,'G',2],[10,'R',2],[12,'S',4]],
+      [[0,'G',2],[2,'P',2],[4,'D',2],[6,'S2',2],[8,'R2',4],[12,'S2',2],[14,'D',2]]
     ];
-    var ENDINGS=[0,3];
+    var ENDINGS=[4,0];
     function build(){
       var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
       ac=new AC(); master=ac.createGain(); master.gain.value=0;
-      var comp=ac.createDynamicsCompressor(); comp.threshold.value=-20; comp.knee.value=18; comp.ratio.value=5; comp.attack.value=.003; comp.release.value=.2;
+      var comp=ac.createDynamicsCompressor(); comp.threshold.value=-20; comp.knee.value=18; comp.ratio.value=4; comp.attack.value=.003; comp.release.value=.25;
       master.connect(comp); comp.connect(ac.destination);
-      var dry=ac.createGain(); dry.gain.value=.9; dry.connect(master);
-      var conv=ac.createConvolver(); var sr=ac.sampleRate,n=sr*1.6|0,ib=ac.createBuffer(2,n,sr);
-      for(var c=0;c<2;c++){var d=ib.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8)}
-      conv.buffer=ib; var wet=ac.createGain(); wet.gain.value=.28; conv.connect(wet); wet.connect(master);
+      var dry=ac.createGain(); dry.gain.value=.85; dry.connect(master);
+      var conv=ac.createConvolver(); var sr=ac.sampleRate,n=sr*2.2|0,ib=ac.createBuffer(2,n,sr);
+      for(var c=0;c<2;c++){var d=ib.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+      conv.buffer=ib; var wet=ac.createGain(); wet.gain.value=.4; conv.connect(wet); wet.connect(master);
       master._dry=dry; master._conv=conv;
       var nb=ac.createBuffer(1,sr*2,sr),nd=nb.getChannelData(0); for(var j=0;j<nd.length;j++) nd[j]=Math.random()*2-1; noiseBuf=nb;
       return true;
@@ -494,58 +494,61 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
       n.buffer=noiseBuf; f.type=type; f.frequency.value=freq; f.Q.value=q;
       env(g,t,att||.002,peak,dur); n.connect(f); f.connect(g); g.connect(bus); n.start(t,Math.random()*1.5); n.stop(t+dur+.05);
     }
-    function bass(t,v){
+    function bayan(t,v){      // tabla bass drum
       var o=ac.createOscillator(),g=ac.createGain(); o.type='sine';
-      o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(58,t+.14);
-      env(g,t,.004,v,.42); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.5);
-      noise(t,.05,'lowpass',900,.7,v*.5);
+      o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(72,t+.18);
+      env(g,t,.004,v,.5); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.6);
     }
-    function treble(t,v,sharp){
-      noise(t,.09,'bandpass',sharp?2700:1700,1.2,v);
-      var o=ac.createOscillator(),g=ac.createGain(); o.type='triangle';
-      o.frequency.setValueAtTime(sharp?360:300,t); o.frequency.exponentialRampToValueAtTime(220,t+.07);
-      env(g,t,.002,v*.45,.1); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.14);
+    function dayan(t,v,ring){ // tabla treble drum
+      var o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.setValueAtTime(KEY*1.12,t); o.frequency.exponentialRampToValueAtTime(KEY*1.05,t+.12);
+      env(g,t,.002,v*(ring?1:.7),ring?.28:.1); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.35);
+      noise(t,.04,'bandpass',2400,1.5,v*.5);
     }
-    function tin(t,v){ var o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=KEY*1.5; env(g,t,.002,v,.16); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.2) }
-    function shake(t,v){ noise(t,.045,'highpass',7000,.5,v) }
-    function lead(f,t,steps,v){
-      var dur=Math.max(.1,steps*S16*.94);
-      var o=ac.createOscillator(),o2=ac.createOscillator(),o3=ac.createOscillator();
-      var bp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),g=ac.createGain(),g3=ac.createGain();
-      o.type='sawtooth'; o2.type='sawtooth'; o3.type='sine'; o2.detune.value=9;
-      [o,o2].forEach(function(x){x.frequency.setValueAtTime(f*.975,t);x.frequency.exponentialRampToValueAtTime(f,t+.05)});
-      o3.frequency.value=f;
-      bp.type='bandpass'; bp.frequency.value=1700; bp.Q.value=1; lp.type='lowpass'; lp.frequency.value=4200;
-      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.025); g.gain.setValueAtTime(v*.85,t+dur-.05); g.gain.linearRampToValueAtTime(.0001,t+dur+.06);
-      g3.gain.setValueAtTime(.0001,t); g3.gain.linearRampToValueAtTime(v*.7,t+.06); g3.gain.setValueAtTime(v*.6,t+dur-.05); g3.gain.linearRampToValueAtTime(.0001,t+dur+.08);
+    function manjira(t,v){    // finger cymbals
+      [3100,4700].forEach(function(f){var o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=f; env(g,t,.001,v,.3); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.35)});
+    }
+    function flute(f,t,steps,v){
+      var dur=Math.max(.12,steps*S16*.98);
+      var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),h=ac.createGain();
+      o.type='sine'; o2.type='sine'; h.gain.value=.12;
+      if(prevF&&Math.abs(Math.log(f/prevF))<.5){ o.frequency.setValueAtTime(prevF,t); o.frequency.exponentialRampToValueAtTime(f,t+.1); o2.frequency.setValueAtTime(prevF*2,t); o2.frequency.exponentialRampToValueAtTime(f*2,t+.1) }
+      else { o.frequency.setValueAtTime(f,t); o2.frequency.setValueAtTime(f*2,t) }
+      prevF=f;
+      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.06); g.gain.setValueAtTime(v*.92,t+dur-.08); g.gain.linearRampToValueAtTime(.0001,t+dur+.14);
       if(steps>=3){
-        var lfo=ac.createOscillator(),lg=ac.createGain(); lfo.frequency.value=5.6; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(14,t+.3);
-        lfo.connect(lg); lg.connect(o.detune); lg.connect(o3.detune); lfo.start(t); lfo.stop(t+dur+.2);
+        var lfo=ac.createOscillator(),lg=ac.createGain(); lfo.frequency.value=5.2; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(11,t+.4);
+        lfo.connect(lg); lg.connect(o.detune); lg.connect(o2.detune); lfo.start(t); lfo.stop(t+dur+.2);
       }
-      o.connect(bp); o2.connect(bp); bp.connect(lp); lp.connect(g); g.connect(bus); o3.connect(g3); g3.connect(bus);
-      var e=t+dur+.2; o.start(t);o2.start(t);o3.start(t); o.stop(e);o2.stop(e);o3.stop(e);
+      o.connect(g); o2.connect(h); h.connect(g); g.connect(bus);
+      var e=t+dur+.2; o.start(t); o2.start(t); o.stop(e); o2.stop(e);
+      noise(t,dur,'bandpass',2800,.8,v*.1,.05);   // breath
     }
     function drone(t,dur){
-      var lp=ac.createBiquadFilter(),g=ac.createGain(); lp.type='lowpass'; lp.frequency.value=650;
-      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.07,t+.6); g.gain.setValueAtTime(.07,t+dur); g.gain.linearRampToValueAtTime(.0001,t+dur+.7);
-      [KEY/4,KEY/4*1.5,KEY/2].forEach(function(f){var o=ac.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.detune.value=(Math.random()-.5)*8; o.connect(lp); o.start(t); o.stop(t+dur+.8)});
+      var lp=ac.createBiquadFilter(),g=ac.createGain(); lp.type='lowpass'; lp.frequency.value=600;
+      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.09,t+.8); g.gain.setValueAtTime(.09,t+dur); g.gain.linearRampToValueAtTime(.0001,t+dur+.9);
+      [KEY/4,KEY/4*1.5,KEY/2].forEach(function(f){var o=ac.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.detune.value=(Math.random()-.5)*8; o.connect(lp); o.start(t); o.stop(t+dur+1)});
       lp.connect(g); g.connect(bus);
     }
-    var BASS={0:1,3:.5,6:.6,8:1,11:.5,14:.6}, TREB={2:.7,4:.95,7:.5,10:.7,12:.95,15:.5};
     function plan(){
       while(nextT<ac.currentTime+1.4){
-        var s=step%16, t=nextT, fill=(bar%4===3);
+        var s=step%16, t=nextT;
         if(s===0){
-          if(bar%4===0) drone(t,4*16*S16);
-          var pat= (bar%4===3)? ENDINGS[Math.random()*2|0] : (bar%4===2? 4 : (Math.random()*BARS.length|0));
+          if(bar%4===0){ drone(t,4*16*S16); prevF=0 }
+          var pat=(bar%4===3)?ENDINGS[Math.random()*2|0]:(Math.random()*BARS.length|0);
           if(bar<1) pat=0;
-          BARS[pat].forEach(function(n){ lead(KEY*R[n[1]],t+n[0]*S16,n[2],.17) });
+          BARS[pat].forEach(function(n){ flute(KEY*R[n[1]],t+n[0]*S16,n[2],.3) });
         }
-        if(BASS[s]) bass(t,.95*BASS[s]);
-        if(TREB[s]) treble(t,.5*TREB[s],s===4||s===12);
-        if(s===5||s===13) tin(t,.12);
-        if(s%2===0) shake(t,s%4===2?.16:.09);
-        if(fill&&s>=12){ treble(t,.55,true); if(s===12) bass(t,1) }
+        /* keherwa: dha ge na ti | na ka dhi na, on eighth notes */
+        if(s===0){ bayan(t,.9); dayan(t,.35,true) }
+        if(s===2) bayan(t,.4);
+        if(s===4) dayan(t,.3);
+        if(s===6) dayan(t,.2);
+        if(s===8) dayan(t,.3,true);
+        if(s===10) dayan(t,.14);
+        if(s===12){ bayan(t,.7); dayan(t,.32,true) }
+        if(s===14) dayan(t,.24);
+        if(s%4===0) manjira(t,.05);
+        if(s%4===2) manjira(t,.022);
         nextT+=S16; step++; if(s===15) bar++;
       }
     }
@@ -555,8 +558,8 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
         if(!ac && !build()) return false;
         try{ac.resume()}catch(e){}
         if(playing) return true;
-        playing=true; newBus(); step=0; bar=0; nextT=ac.currentTime+.15; plan(); timer=setInterval(plan,300);
-        var n=ac.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value,n); master.gain.linearRampToValueAtTime(1.6,n+.8);
+        playing=true; newBus(); step=0; bar=0; prevF=0; nextT=ac.currentTime+.15; plan(); timer=setInterval(plan,300);
+        var n=ac.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value,n); master.gain.linearRampToValueAtTime(1.7,n+1);
         return true;
       },
       stop:function(){
