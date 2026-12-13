@@ -6,7 +6,7 @@
   var GROUPS=[
     {label:'13',loc:LOC1,events:[
       {name:'Mehendi',time:'1 pm onwards',quote:'Hands painted with love, hearts full of joy!',slots:[{d:13,s:'130000',e:'180000'}]},
-      {name:'Starry Night',time:'7 pm onwards',quote:'Let the music play, the lights shine!',slots:[{d:13,s:'190000',e:'230000'}]}]},
+      {name:'Glam Gala',time:'7 pm onwards',quote:'Let the music play and the lights shine!',slots:[{d:13,s:'190000',e:'230000'}]}]},
     {label:'14',loc:LOC1,events:[
       {name:'Haldi Ceremony',time:'11 am onwards',quote:'A little haldi, a lot of love!',slots:[{d:14,s:'110000',e:'140000'}]}]},
     {label:'15',loc:LOC2,events:[
@@ -22,7 +22,7 @@
       ev.quote+' With love, Sharma Family. Directions: '+loc.map,loc.name+', '+loc.area,true);
   }
   var allUrl=gcal('Muskan & Abhishek’s Wedding Celebrations','20270213/20270216',
-    'Mehendi and Starry Night on 13 Feb, Haldi on 14 Feb, Wedding Ceremony on 15 Feb. With love, Sharma Family.',
+    'Mehendi and Glam Gala on 13 Feb, Haldi on 14 Feb, Wedding Ceremony on 15 Feb. With love, Sharma Family.',
     'Varahi Farm Stay, Moinabad and Shubham Palace, Narsingi',false);
   function countdown(cb){
     var target=new Date('2027-02-13T00:00:00+05:30').getTime();

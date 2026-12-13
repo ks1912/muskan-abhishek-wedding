@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muskan &amp; Abhishek wedding invitation</title>
-<meta name="claude:search" content="An interactive Hindu wedding invitation from the Sharma family for Muskan and Abhishek. Guests open a cover with a Ganesh invocation, hear soft Indian classical music (sitar, bansuri, tanpura), watch flower petals fall, see a countdown, tap through the Mehendi, Starry Night, Haldi, Marriage and Reception, open maps and save dates to Google Calendar. Marigold toran, diyas and lotus in blush pink and gold; also called an e-invite or shaadi card.">
+<meta name="claude:search" content="An interactive Hindu wedding invitation from the Sharma family for Muskan and Abhishek. Guests open a cover with a Ganesh invocation, hear soft Indian classical music (sitar, bansuri, tanpura), watch flower petals fall, see a countdown, tap through the Mehendi, Glam Gala, Haldi, Marriage and Reception, open maps and save dates to Google Calendar. Marigold toran, diyas and lotus in blush pink and gold; also called an e-invite or shaadi card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
@@ -66,12 +66,17 @@ h2{font-weight:500;font-size:1.05rem;letter-spacing:.3em;text-transform:uppercas
 
 /* hero */
 .hero{position:relative;padding:150px 0 130px;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;left:50%;top:60px;width:min(92%,520px);height:560px;transform:translateX(-50%);border:1px solid rgba(185,138,60,.28);border-bottom:0;border-radius:50% 50% 0 0/38% 38% 0 0;pointer-events:none}
+.hero::before{content:"";position:absolute;left:50%;top:60px;width:min(92%,520px);height:calc(100% - 300px);transform:translateX(-50%);border:1px solid rgba(185,138,60,.28);border-bottom:0;border-radius:50% 50% 0 0/38% 38% 0 0;pointer-events:none}
 .ganesh{font-size:1.45rem;color:var(--hl);margin:0}
 .omrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 0}
 .omrow .om{font-family:var(--deva);font-size:2.4rem;color:var(--gold);line-height:1}
 .names{font-family:var(--script);font-weight:400;font-size:clamp(3.1rem,14vw,4.9rem);line-height:1.05;margin:12px 0 0;color:var(--ink);letter-spacing:0;text-transform:none}
 .sub{margin:4px 0 0;font-size:1.05rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.couple{margin:10px 0 0}
+.couple .names{margin:6px 0 4px}
+.rel{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:12px 0 0;font-weight:500}
+.par{font-style:italic;font-size:1.2rem;line-height:1.35;margin:2px auto 0;max-width:19em}
+.amp{font-family:var(--script);font-size:3.4rem;line-height:1;color:var(--gold);margin:16px 0 2px}
 .invite{font-style:italic;font-size:1.3rem;max-width:21em;margin:8px auto 0}
 .dear{font-family:var(--script);font-size:2rem;color:var(--rose-deep);margin:0 0 4px}
 .dear:empty{display:none}
@@ -107,7 +112,11 @@ section{padding:34px 0;position:relative}
 .ev q{display:block;font-style:italic;font-size:1.25rem;color:var(--rose-deep);quotes:none;margin-bottom:14px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .where{margin:22px 0 14px;padding-top:18px;border-top:1px solid rgba(185,138,60,.35)}
+.pitru{margin:2px 0 10px;font-style:italic;font-size:1rem;letter-spacing:.06em;color:var(--muted);text-align:center}
 .where b{display:block;font-weight:500;font-size:1.25rem}
+.where .pin{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:6px}
+.where .pin svg{width:16px;height:16px;fill:currentColor}
+.where b{margin-bottom:2px}
 
 /* venues */
 .venues{display:grid;gap:14px;margin-top:22px}
@@ -127,6 +136,15 @@ footer .thanks{font-style:italic;font-size:1.2rem;max-width:21em;margin:0 auto 1
 .diya{width:42px;height:42px;animation:glow 2.8s ease-in-out infinite}
 .diya:nth-child(2n){animation-delay:-1.1s}.diya:nth-child(3n){animation-delay:-1.9s}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 3px rgba(245,154,27,.55))}50%{filter:drop-shadow(0 0 9px rgba(245,154,27,.95))}}
+.elders{margin:18px auto 0;max-width:460px}
+.elders .elder{font-size:1.25rem;font-weight:600;margin:0 0 10px}
+.names3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;font-size:1.02rem;line-height:1.3}
+.contact{margin:6px auto 0;max-width:460px}
+.contact .caps{margin:0 0 10px}
+.phones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+.phones a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:6px 4px;font-size:1.05rem;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .25s,color .25s}
+.phones a:hover{background:var(--gold);color:var(--bg)}
+@media (max-width:360px){.phones a{font-size:.95rem;letter-spacing:0}}
 .share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .status{min-height:1.4em;text-align:center;margin:12px 0 0;color:var(--rose-deep);font-style:italic}
 
@@ -203,6 +221,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
   <div class="strand" style="right:20%;animation-duration:5.2s;animation-delay:-2s"><i style="height:45px"></i></div>
   <div class="strand" style="right:8%;animation-duration:4.4s;animation-delay:-.6s"><i style="height:95px"></i></div>
   <p class="ganesh deva">॥ श्री गणेशाय नमः ॥</p>
+  <p class="pitru">With blessings of pitrus</p>
   <div class="om" aria-hidden="true">ॐ</div>
   <p class="caps">Sharma family invites you</p>
   <h1 class="cnames">Muskan &amp; Abhishek</h1>
@@ -223,6 +242,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
 
   <div class="wrap" id="heroTap">
     <p class="ganesh deva rise" style="--d:0">॥ श्री गणेशाय नमः ॥</p>
+    <p class="pitru rise" style="--d:.05">With blessings of pitrus</p>
     <div class="omrow rise" style="--d:.05" aria-hidden="true">
       <svg class="swas"><use href="#swastik"/></svg>
       <span class="om">ॐ</span>
@@ -230,10 +250,22 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
     </div>
     <div class="rule rise" style="--d:.1"><i></i></div>
     <p class="dear rise" id="dear" style="--d:.1"></p>
-    <h2 class="names rise" style="--d:.15">Muskan &amp; Abhishek</h2>
-    <div class="rule rise" style="--d:.25"><i></i></div>
-    <p class="sub rise" style="--d:.3">Wedding Celebrations</p>
-    <p class="invite rise" style="--d:.4">With the blessings of Lord Ganesha, we cordially invite you to join the occasion of their joyous commitment on</p>
+    <p class="sub rise" style="--d:.15">Wedding Celebrations</p>
+    <div class="couple rise" style="--d:.25">
+      <h2 class="names">Muskan</h2>
+      <p class="rel">Granddaughter of</p>
+      <p class="par">Late Chandra Shekhar Sharma &amp; Smt. Pushpa Sharma</p>
+      <p class="rel">Daughter of</p>
+      <p class="par">Pt. Sri Ajay Sharma &amp; Smt. Manju Sharma</p>
+      <div class="amp" aria-hidden="true">&amp;</div>
+      <h2 class="names">Abhishek</h2>
+      <p class="rel">Grandson of</p>
+      <p class="par">Late Gopal Chandra Hati &amp; Late Renuka Hati</p>
+      <p class="rel">Son of</p>
+      <p class="par">Sri Sujay Hati &amp; Smt. Sadhna Hati</p>
+    </div>
+    <div class="rule rise" style="--d:.3"><i></i></div>
+    <p class="invite rise" style="--d:.4">With the blessings of Lord Ganesha, we cordially invite you to join the occasion of their joyous commitment</p>
 
     <div class="count rise" style="--d:.5" role="timer" aria-label="Time until the celebrations begin">
       <div><b id="cd">–</b><span>Days</span></div>
@@ -291,10 +323,22 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
       <svg class="diya" viewBox="0 0 40 40"><use href="#diya"/></svg>
       <svg class="diya" viewBox="0 0 40 40"><use href="#diya"/></svg>
     </div>
-    <p class="thanks">Your presence and blessings will make our celebrations even more special. We look forward to celebrating these beautiful moments with you!</p>
+    <p class="thanks">Your presence and blessings will make our celebrations even more glamorous. We can’t wait to celebrate these beautiful moments with you in style!</p>
     <p class="love">With Love,</p>
     <p class="family">Sharma Family</p>
     <p class="parivar deva">शर्मा परिवार</p>
+    <div class="elders">
+      <p class="elder">Pt. Suryanarayan Chandra Shekhar Sharma</p>
+      <ul class="names3">
+        <li>Vishnu Dutt Sharma</li><li>Pt. Sanjay Sharma</li><li>Pt. Ajay Sharma</li>
+        <li>Sudhir Sharma</li><li>Pt. Amit Sharma</li><li>Pratik Sharma</li>
+      </ul>
+    </div>
+    <div class="rule"><i></i></div>
+    <div class="contact">
+      <p class="caps">Contact</p>
+      <ul class="phones"><li><a href="tel:+919346676964" aria-label="Call 9346676964">93466 76964</a></li><li><a href="tel:+919395461570" aria-label="Call 9395461570">93954 61570</a></li><li><a href="tel:+919542700778" aria-label="Call 9542700778">95427 00778</a></li><li><a href="tel:+919849795761" aria-label="Call 9849795761">98497 95761</a></li><li><a href="tel:+919399946402" aria-label="Call 9399946402">93999 46402</a></li><li><a href="tel:+918317510779" aria-label="Call 8317510779">83175 10779</a></li></ul>
+    </div>
     <div class="share">
       <a class="btn solid" id="saveAll2" target="_blank" rel="noopener" href="#">Save the date</a>
       <a class="btn" id="shareWa" href="#" target="_blank" rel="noopener">Share with family</a>
@@ -333,7 +377,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
   var GROUPS=[
     {label:'13',sup:'th',loc:LOC1,events:[
       {name:'Mehendi',time:'1 pm onwards',quote:'Hands painted with love, hearts full of joy!',slots:[{d:13,s:'130000',e:'180000'}]},
-      {name:'Starry Night',time:'7 pm onwards',quote:'Let the music play, the lights shine!',slots:[{d:13,s:'190000',e:'230000'}]}
+      {name:'Glam Gala',time:'7 pm onwards',quote:'Let the music play and the lights shine!',slots:[{d:13,s:'190000',e:'230000'}]}
     ]},
     {label:'14',sup:'th',loc:LOC1,events:[
       {name:'Haldi Ceremony',time:'11 am onwards',quote:'A little haldi, a lot of love!',slots:[{d:14,s:'110000',e:'140000'}]}
@@ -354,7 +398,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
       ev.quote+' With love, Sharma Family. Directions: '+loc.map,loc.name+', '+loc.area,true);
   }
   var allUrl=gcal('Muskan & Abhishek’s Wedding Celebrations','20270213/20270216',
-    'Mehendi and Starry Night on 13 Feb, Haldi on 14 Feb, Wedding Ceremony on 15 Feb. With love, Sharma Family.',
+    'Mehendi and Glam Gala on 13 Feb, Haldi on 14 Feb, Wedding Ceremony on 15 Feb. With love, Sharma Family.',
     'Varahi Farm Stay, Moinabad and Shubham Palace, Narsingi',false);
   $('#saveAll').href=allUrl; $('#saveAll2').href=allUrl;
 
@@ -386,8 +430,8 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
           return '<a class="btn" target="_blank" rel="noopener" href="'+slotUrl(ev,s,g.loc)+'">Add '+(ev.slots.length>1?s.d+' Feb ':'')+'to calendar</a>';
         }).join('')+'</div></div>';
     });
-    html+='<div class="where"><b>'+g.loc.name+'</b>'+g.loc.area+'</div>'
-      +'<div class="actions"><a class="btn solid" target="_blank" rel="noopener" href="'+g.loc.map+'">Open in Maps</a></div>';
+    html+='<div class="where"><span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Venue</span><b>'+g.loc.name+'</b>'+g.loc.area+'</div>'
+      +'<div class="actions"><a class="btn solid" target="_blank" rel="noopener" href="'+g.loc.map+'">📍 Open in Maps</a></div>';
     panel.innerHTML=html;
     if(anim && !reduce){panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap')}
     if(anim){var r=$('#tab'+i).getBoundingClientRect();burst(r.left+r.width/2,r.top+20,8)}
