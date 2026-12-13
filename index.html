@@ -489,20 +489,36 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
       play(pluck(f,2.4,.9965),f,t,vol);
       play(pluck(f*1.0025,2.4,.9955),f*1.0025,t,vol*.45);     // sympathetic shimmer
     }
-    function flute(f,t,dur,vol){   // shehnai-style reed lead: nasal tone, slide into the note, slow vibrato
-      var o=ac.createOscillator(),o2=ac.createOscillator(),m=ac.createGain(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
-      var bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=f*2.6; bp.Q.value=1.6;
-      o.type='sawtooth'; o2.type='square'; m.gain.value=.25;
-      o.frequency.setValueAtTime(f*.96,t); o.frequency.exponentialRampToValueAtTime(f,t+.14);
-      o2.frequency.setValueAtTime(f*1.004*.96,t); o2.frequency.exponentialRampToValueAtTime(f*1.004,t+.14);
-      lfo.frequency.value=5.6;
+    var noiseBuf=null;
+    function breath(){ if(noiseBuf) return noiseBuf; var sr=ac.sampleRate,n=sr*3|0,b=ac.createBuffer(1,n,sr),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1; return noiseBuf=b }
+    /* One bansuri voice per phrase: a breathy flute tone that glides between notes (meend) with a slow vibrato. */
+    function bansuri(notes,t,vol){
+      var o=ac.createOscillator(),o2=ac.createOscillator(),h=ac.createGain(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+      var nz=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();
+      o.type='sine'; o2.type='sine'; h.gain.value=.13;
+      var total=0; notes.forEach(function(n){total+=n.d});
+      var tt=t;
+      notes.forEach(function(n,i){
+        if(i===0){ o.frequency.setValueAtTime(n.f,tt); o2.frequency.setValueAtTime(n.f*2,tt) }
+        else{
+          var p=notes[i-1].f;
+          o.frequency.setValueAtTime(p,tt-.03); o.frequency.exponentialRampToValueAtTime(n.f,tt+.14);
+          o2.frequency.setValueAtTime(p*2,tt-.03); o2.frequency.exponentialRampToValueAtTime(n.f*2,tt+.14);
+          g.gain.setValueAtTime(vol,tt-.05); g.gain.linearRampToValueAtTime(vol*.7,tt+.02); g.gain.linearRampToValueAtTime(vol,tt+.16);
+        }
+        tt+=n.d;
+      });
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.16);
+      g.gain.setValueAtTime(vol,t+total-.15); g.gain.linearRampToValueAtTime(0,t+total+.5);
+      lfo.frequency.value=5; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(9,t+1.2);
       lfo.connect(lg); lg.connect(o.detune); lg.connect(o2.detune);
-      lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(14,t+dur*.6);
-      o.connect(bp); o2.connect(m); m.connect(bp); bp.connect(g);
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.2); g.gain.setValueAtTime(vol*.9,t+dur-.1); g.gain.linearRampToValueAtTime(0,t+dur+.5);
-      g.connect(bus); o.start(t);o2.start(t);lfo.start(t); var e=t+dur+.6; o.stop(e);o2.stop(e);lfo.stop(e);
+      o.connect(g); o2.connect(h); h.connect(g);
+      nz.buffer=breath(); nz.loop=true; bp.type='bandpass'; bp.frequency.value=2600; bp.Q.value=.8; ng.gain.value=vol*.22;
+      nz.connect(bp); bp.connect(ng); ng.connect(g);
+      g.connect(bus);
+      var e=t+total+.7; o.start(t);o2.start(t);lfo.start(t);nz.start(t); o.stop(e);o2.stop(e);lfo.stop(e);nz.stop(e);
     }
-    var FL=[[3,2,1],[5,4,3,2],[1,2,3,2,1],[4,3,4,2,1],[2,3,5,4,3]];
+    var FL=[[3,2,1],[5,4,3,2,1],[1,2,3,5,4,3],[4,3,4,2,1],[2,3,5,7,5,4,3],[3,4,5,4,3,2,1],[1,3,2,4,3,5]];
     function plan(){
       var now=ac.currentTime;
       while(tanT<now+2.5){
@@ -511,19 +527,20 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
       }
       while(melT<now+2.5){
         if(mode==='sitar'){
-          var starts=[1,2,3,5], idx=starts[Math.random()*4|0], n=7+(Math.random()*5|0), t=melT;
+          var starts=[1,2,3,5], idx=starts[Math.random()*4|0], n=5+(Math.random()*3|0), t=melT;
           for(var i=0;i<n;i++){
-            sitar(SA*2*SEQ[idx],t,.5);
-            var fast=Math.random()<.3; t+=fast?.23:.48;
+            sitar(SA*2*SEQ[idx],t,.3);
+            t+=Math.random()<.3?.23:.5;
             var tail=i>=n-3, steps=tail?[-2,-1,-1,0]:[-2,-1,1,1,2,1];
             idx=Math.max(0,Math.min(11,idx+steps[Math.random()*steps.length|0]));
           }
-          sitar(SA*2,t,.55); t+=1.9;
-          melT=t+Math.random()*1.2; mode=Math.random()<.65?'flute':'sitar';
+          sitar(SA*2,t,.35); t+=1.6;
+          melT=t+Math.random()*.8; mode='flute';
         } else {
-          var ph=FL[Math.random()*FL.length|0], tt=melT;
-          ph.forEach(function(ix){var d=1.5+Math.random()*.9; flute(SA*4*SEQ[ix],tt,d,.075); tt+=d-.1});
-          melT=tt+1.5; mode='sitar';
+          var ph=FL[Math.random()*FL.length|0], tt=melT, notes=ph.map(function(ix){return {f:SA*4*SEQ[ix],d:1.5+Math.random()*1.3}});
+          bansuri(notes,tt,.13);
+          var tot=0; notes.forEach(function(n){tot+=n.d});
+          melT=tt+tot+1+Math.random()*1.5; mode=Math.random()<.22?'sitar':'flute';
         }
       }
     }
@@ -534,7 +551,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
         try{ac.resume()}catch(e){}
         if(playing) return true;
         playing=true; newBus(); var n=ac.currentTime;
-        tanT=n+.2; melT=n+3; mode='sitar'; tanI=0; plan(); timer=setInterval(plan,500);
+        tanT=n+.2; melT=n+3; mode='flute'; tanI=0; plan(); timer=setInterval(plan,500);
         master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value,n); master.gain.linearRampToValueAtTime(.95,n+3);
         return true;
       },
