@@ -1,95 +1,66 @@
 /* Background music for the invitation: SoundCloud player if window.INVITE_SC_URL is set, else music.mp3, else built-in classical music. */
 (function(){
   var Music=(function(){
-    /* Krishna-bhajan style music made in the browser: flowing bansuri flute in raga Bhoopali, tabla (keherwa), manjira, harmonium drone. */
-    var ac,master,bus,playing=false,timer=null,nextT=0,step=0,bar=0,noiseBuf=null,prevF=0;
-    var BPM=96, S16=60/BPM/4, KEY=392;                  // flute Sa = G4
-    var R={S:1,R:9/8,G:5/4,P:3/2,D:5/3,S2:2,R2:9/4,G2:5/2};
-    var BARS=[   // [step, degree, length in 16ths]
-      [[0,'S',4],[4,'R',2],[6,'G',2],[8,'P',4],[12,'G',2],[14,'R',2]],
-      [[0,'G',3],[3,'P',1],[4,'D',4],[8,'P',2],[10,'G',2],[12,'R',2],[14,'S',2]],
-      [[0,'P',2],[2,'D',2],[4,'S2',4],[8,'D',2],[10,'P',2],[12,'G',4]],
-      [[0,'R',2],[2,'G',2],[4,'P',2],[6,'D',2],[8,'S2',3],[11,'D',1],[12,'P',4]],
-      [[0,'S2',4],[4,'D',2],[6,'P',2],[8,'G',2],[10,'R',2],[12,'S',4]],
-      [[0,'G',2],[2,'P',2],[4,'D',2],[6,'S2',2],[8,'R2',4],[12,'S2',2],[14,'D',2]]
-    ];
-    var ENDINGS=[4,0];
+    var ac,master,bus,playing=false,timer=null,tanT=0,melT=0,mode='sitar',tanI=0,cache={};
+    var SA=146.83;                                   // D3
+    var SEQ=[15/16,1,9/8,5/4,45/32,3/2,5/3,15/8,2,9/4,5/2,45/16,3]; // Ni(low) Sa Re Ga Ma# Pa Dha Ni Sa' ...
+    function impulse(sec){var sr=ac.sampleRate,n=sr*sec|0,b=ac.createBuffer(2,n,sr);for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}return b}
     function build(){
       var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
-      ac=new AC(); master=ac.createGain(); master.gain.value=0;
-      var comp=ac.createDynamicsCompressor(); comp.threshold.value=-20; comp.knee.value=18; comp.ratio.value=4; comp.attack.value=.003; comp.release.value=.25;
-      master.connect(comp); comp.connect(ac.destination);
-      var dry=ac.createGain(); dry.gain.value=.85; dry.connect(master);
-      var conv=ac.createConvolver(); var sr=ac.sampleRate,n=sr*2.2|0,ib=ac.createBuffer(2,n,sr);
-      for(var c=0;c<2;c++){var d=ib.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
-      conv.buffer=ib; var wet=ac.createGain(); wet.gain.value=.4; conv.connect(wet); wet.connect(master);
-      master._dry=dry; master._conv=conv;
-      var nb=ac.createBuffer(1,sr*2,sr),nd=nb.getChannelData(0); for(var j=0;j<nd.length;j++) nd[j]=Math.random()*2-1; noiseBuf=nb;
-      return true;
+      ac=new AC(); master=ac.createGain(); master.gain.value=0; master.connect(ac.destination);
+      var dry=ac.createGain(); dry.gain.value=.75; dry.connect(master);
+      var conv=ac.createConvolver(); conv.buffer=impulse(2.8);
+      var wet=ac.createGain(); wet.gain.value=.55; conv.connect(wet); wet.connect(master);
+      master._dry=dry; master._conv=conv; return true;
     }
     function newBus(){bus=ac.createGain(); bus.connect(master._dry); bus.connect(master._conv)}
-    function env(g,t,a,peak,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
-    function noise(t,dur,type,freq,q,peak,att){
-      var n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
-      n.buffer=noiseBuf; f.type=type; f.frequency.value=freq; f.Q.value=q;
-      env(g,t,att||.002,peak,dur); n.connect(f); f.connect(g); g.connect(bus); n.start(t,Math.random()*1.5); n.stop(t+dur+.05);
+    function pluck(f,dur,decay){
+      var key=f.toFixed(1)+'|'+dur+'|'+decay; if(cache[key]) return cache[key];
+      var sr=ac.sampleRate,N=sr*dur|0,L=Math.max(2,Math.round(sr/f)),line=new Float32Array(L),buf=ac.createBuffer(1,N,sr),d=buf.getChannelData(0);
+      for(var i=0;i<L;i++) line[i]=Math.random()*2-1;
+      for(var j=0;j<N;j++){var a=j%L,b=(a+1)%L,v=line[a];d[j]=v;line[a]=(v+line[b])*.5*decay}
+      buf._f=sr/L; cache[key]=buf; return buf;
     }
-    function bayan(t,v){      // tabla bass drum
-      var o=ac.createOscillator(),g=ac.createGain(); o.type='sine';
-      o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(72,t+.18);
-      env(g,t,.004,v,.5); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.6);
+    function play(buf,f,t,vol){
+      var s=ac.createBufferSource(); s.buffer=buf; s.playbackRate.value=buf._f/f;
+      var g=ac.createGain(); g.gain.value=vol; s.connect(g); g.connect(bus); s.start(t);
     }
-    function dayan(t,v,ring){ // tabla treble drum
-      var o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.setValueAtTime(KEY*1.12,t); o.frequency.exponentialRampToValueAtTime(KEY*1.05,t+.12);
-      env(g,t,.002,v*(ring?1:.7),ring?.28:.1); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.35);
-      noise(t,.04,'bandpass',2400,1.5,v*.5);
+    function sitar(f,t,vol){
+      play(pluck(f,2.4,.9965),f,t,vol);
+      play(pluck(f*1.0025,2.4,.9955),f*1.0025,t,vol*.45);     // sympathetic shimmer
     }
-    function manjira(t,v){    // finger cymbals
-      [3100,4700].forEach(function(f){var o=ac.createOscillator(),g=ac.createGain(); o.type='sine'; o.frequency.value=f; env(g,t,.001,v,.3); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.35)});
+    function flute(f,t,dur,vol){
+      var o=ac.createOscillator(),o2=ac.createOscillator(),m=ac.createGain(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+      o.type='sine'; o2.type='triangle'; o.frequency.value=f; o2.frequency.value=f; m.gain.value=.22;
+      lfo.frequency.value=5.2; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(f*.007,t+dur*.7);
+      lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+      o.connect(g); o2.connect(m); m.connect(g);
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.2); g.gain.setValueAtTime(vol*.9,t+dur-.1); g.gain.linearRampToValueAtTime(0,t+dur+.5);
+      g.connect(bus); o.start(t);o2.start(t);lfo.start(t); var e=t+dur+.6; o.stop(e);o2.stop(e);lfo.stop(e);
     }
-    function flute(f,t,steps,v){
-      var dur=Math.max(.12,steps*S16*.98);
-      var o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),h=ac.createGain();
-      o.type='sine'; o2.type='sine'; h.gain.value=.12;
-      if(prevF&&Math.abs(Math.log(f/prevF))<.5){ o.frequency.setValueAtTime(prevF,t); o.frequency.exponentialRampToValueAtTime(f,t+.1); o2.frequency.setValueAtTime(prevF*2,t); o2.frequency.exponentialRampToValueAtTime(f*2,t+.1) }
-      else { o.frequency.setValueAtTime(f,t); o2.frequency.setValueAtTime(f*2,t) }
-      prevF=f;
-      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.06); g.gain.setValueAtTime(v*.92,t+dur-.08); g.gain.linearRampToValueAtTime(.0001,t+dur+.14);
-      if(steps>=3){
-        var lfo=ac.createOscillator(),lg=ac.createGain(); lfo.frequency.value=5.2; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(11,t+.4);
-        lfo.connect(lg); lg.connect(o.detune); lg.connect(o2.detune); lfo.start(t); lfo.stop(t+dur+.2);
-      }
-      o.connect(g); o2.connect(h); h.connect(g); g.connect(bus);
-      var e=t+dur+.2; o.start(t); o2.start(t); o.stop(e); o2.stop(e);
-      noise(t,dur,'bandpass',2800,.8,v*.1,.05);   // breath
-    }
-    function drone(t,dur){
-      var lp=ac.createBiquadFilter(),g=ac.createGain(); lp.type='lowpass'; lp.frequency.value=600;
-      g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.09,t+.8); g.gain.setValueAtTime(.09,t+dur); g.gain.linearRampToValueAtTime(.0001,t+dur+.9);
-      [KEY/4,KEY/4*1.5,KEY/2].forEach(function(f){var o=ac.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.detune.value=(Math.random()-.5)*8; o.connect(lp); o.start(t); o.stop(t+dur+1)});
-      lp.connect(g); g.connect(bus);
-    }
+    var FL=[[3,2,1],[5,4,3,2],[1,2,3,2,1],[4,3,4,2,1],[2,3,5,4,3]];
     function plan(){
-      while(nextT<ac.currentTime+1.4){
-        var s=step%16, t=nextT;
-        if(s===0){
-          if(bar%4===0){ drone(t,4*16*S16); prevF=0 }
-          var pat=(bar%4===3)?ENDINGS[Math.random()*2|0]:(Math.random()*BARS.length|0);
-          if(bar<1) pat=0;
-          BARS[pat].forEach(function(n){ flute(KEY*R[n[1]],t+n[0]*S16,n[2],.3) });
+      var now=ac.currentTime;
+      while(tanT<now+2.5){
+        var fr=[SA*.75,SA,SA,SA/2][tanI%4]; tanI++;
+        play(pluck(fr,4.5,.9992),fr,tanT,.42); tanT+=1.2;
+      }
+      while(melT<now+2.5){
+        if(mode==='sitar'){
+          var starts=[1,2,3,5], idx=starts[Math.random()*4|0], n=7+(Math.random()*5|0), t=melT;
+          for(var i=0;i<n;i++){
+            sitar(SA*2*SEQ[idx],t,.5);
+            var fast=Math.random()<.3; t+=fast?.23:.48;
+            var tail=i>=n-3, steps=tail?[-2,-1,-1,0]:[-2,-1,1,1,2,1];
+            idx=Math.max(0,Math.min(11,idx+steps[Math.random()*steps.length|0]));
+          }
+          sitar(SA*2,t,.55); t+=1.9;
+          melT=t+Math.random()*1.2; mode=Math.random()<.65?'flute':'sitar';
+        } else {
+          var ph=FL[Math.random()*FL.length|0], tt=melT;
+          ph.forEach(function(ix){var d=1.5+Math.random()*.9; flute(SA*4*SEQ[ix],tt,d,.075); tt+=d-.1});
+          melT=tt+1.5; mode='sitar';
         }
-        /* keherwa: dha ge na ti | na ka dhi na, on eighth notes */
-        if(s===0){ bayan(t,.9); dayan(t,.35,true) }
-        if(s===2) bayan(t,.4);
-        if(s===4) dayan(t,.3);
-        if(s===6) dayan(t,.2);
-        if(s===8) dayan(t,.3,true);
-        if(s===10) dayan(t,.14);
-        if(s===12){ bayan(t,.7); dayan(t,.32,true) }
-        if(s===14) dayan(t,.24);
-        if(s%4===0) manjira(t,.05);
-        if(s%4===2) manjira(t,.022);
-        nextT+=S16; step++; if(s===15) bar++;
       }
     }
     return {
@@ -98,8 +69,9 @@
         if(!ac && !build()) return false;
         try{ac.resume()}catch(e){}
         if(playing) return true;
-        playing=true; newBus(); step=0; bar=0; prevF=0; nextT=ac.currentTime+.15; plan(); timer=setInterval(plan,300);
-        var n=ac.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value,n); master.gain.linearRampToValueAtTime(1.7,n+1);
+        playing=true; newBus(); var n=ac.currentTime;
+        tanT=n+.2; melT=n+3; mode='sitar'; tanI=0; plan(); timer=setInterval(plan,500);
+        master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value,n); master.gain.linearRampToValueAtTime(1.6,n+2);
         return true;
       },
       stop:function(){
