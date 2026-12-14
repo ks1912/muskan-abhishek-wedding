@@ -150,6 +150,19 @@ footer .thanks{font-style:italic;font-size:1.2rem;max-width:21em;margin:0 auto 1
 .share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .status{min-height:1.4em;text-align:center;margin:12px 0 0;color:var(--rose-deep);font-style:italic}
 
+/* lotus-open transition */
+#lotusOpen{position:fixed;inset:0;z-index:55;pointer-events:none;display:none;align-items:center;justify-content:center}
+#lotusOpen.on{display:flex}
+#lotusOpen .bloom{position:relative;width:340px;height:340px;opacity:0;transform:scale(.55);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+#lotusOpen.in .bloom{opacity:1;transform:scale(1)}
+#lotusOpen.out .bloom{opacity:0;transform:scale(1.9);transition:opacity .9s ease .1s,transform 1.2s ease}
+#lotusOpen .lp{position:absolute;left:calc(50% - 60px);top:calc(50% - 157px);width:120px;height:213px;transform-origin:50% 100%;transform:rotate(calc(var(--a) * var(--k,.1))) scale(var(--s,1));transition:transform 1.5s cubic-bezier(.25,.9,.3,1.05);filter:saturate(1.1)}
+#lotusOpen.bloomed .lp{--k:1}
+#lotusOpen .core{position:absolute;left:calc(50% - 16px);top:calc(50% + 38px);width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#fff3b0 0 30%,#f2c94c 60%,rgba(242,201,76,0) 72%);box-shadow:0 0 34px 10px rgba(242,201,76,.55);opacity:0;transition:opacity .8s ease .5s}
+#lotusOpen.bloomed .core{opacity:1}
+#cover.opening{-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0px),#000 calc(var(--r,0px) + 70px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r,0px),#000 calc(var(--r,0px) + 70px))}
+#cover.opening>*{opacity:0;transition:opacity .45s ease}
+
 /* scroll hint */
 #scrollHint{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:58;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 22px 8px;border-radius:999px;border:1px solid var(--gold);background:rgba(86,24,35,.92);color:var(--hl);font:500 .8rem/1 var(--serif);letter-spacing:.28em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s;box-shadow:0 0 0 0 rgba(243,201,122,.6),0 10px 26px -8px rgba(0,0,0,.6);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #scrollHint.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;animation:hintGlow 1.6s ease-out infinite}
@@ -239,6 +252,8 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
   <button class="btn solid" id="openBtn" type="button">Open invitation</button>
   <p class="sound">Best enjoyed with sound on</p>
 </div>
+
+<div id="lotusOpen" aria-hidden="true"></div>
 
 <main>
 <!-- HERO -->
@@ -659,15 +674,47 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
   hint.addEventListener('click',function(){ hideHint(); window.scrollTo({top:Math.round(window.innerHeight*.85),behavior:'smooth'}) });
   window.addEventListener('scroll',function(){ if(window.scrollY>40) hideHint() },{passive:true});
   window.addEventListener('touchstart',function(){ hideHint() },{passive:true});
+
+  /* ---------- lotus bloom: open the cover like a lotus ---------- */
+  var lotus=$('#lotusOpen');
+  (function buildLotus(){
+    /* same petals, colours and layering as the lotuses inside the invitation */
+    var P=[[-68,'pg2','#e08ca5',1],[68,'pg2','#e08ca5',1],[-40,'pg','#e8a0b5',1],[40,'pg','#e8a0b5',1],[-16,'pg2','#e08ca5',.95],[16,'pg2','#e08ca5',.95],[0,'pg','#e8a0b5',.9]];
+    var h='<div class="bloom">';
+    P.forEach(function(r){
+      h+='<svg class="lp" viewBox="58 4 84 150" style="--a:'+r[0]+'deg;--s:'+r[3]+'"><use href="#petal" fill="url(#'+r[1]+')" stroke="'+r[2]+'" stroke-width="1.2"/></svg>';
+    });
+    lotus.innerHTML=h+'<span class="core"></span></div>';
+  })();
+  function revealFrom(done){
+    var t0=null,dur=1500,max=Math.hypot(window.innerWidth,window.innerHeight)/2+90;
+    function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+    function step(ts){ if(t0===null)t0=ts; var p=Math.min(1,(ts-t0)/dur);
+      cover.style.setProperty('--r',(ease(p)*max)+'px');
+      if(p<1) requestAnimationFrame(step); else done(); }
+    requestAnimationFrame(step);
+  }
   function open(){
-    if(cover.classList.contains('gone')) return;
-    cover.classList.add('gone'); document.body.classList.remove('locked'); document.body.classList.add('opened');
+    if(cover.classList.contains('gone')||cover.classList.contains('opening')) return;
     try{setMusicUI(Player.start())}catch(e){setMusicUI(false)}
-    startPetals();
-    setTimeout(function(){burst(W/2,H*.6,22)},500);
-    setTimeout(function(){cover.style.display='none'},1200);
-    window.scrollTo(0,0);
-    setTimeout(showHint,2600);
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function showInvite(){
+      document.body.classList.remove('locked'); document.body.classList.add('opened');
+      startPetals();
+      setTimeout(function(){burst(W/2,H*.6,22)},500);
+      window.scrollTo(0,0);
+      setTimeout(showHint,2600);
+    }
+    if(calm){ cover.classList.add('gone'); showInvite(); setTimeout(function(){cover.style.display='none'},1200); return; }
+    /* 0s: cover text fades, closed lotus bud appears. 0.5s: petals open. 1.2s: cover dissolves outward from the centre. */
+    cover.classList.add('opening'); cover.style.setProperty('--r','0px');
+    lotus.classList.add('on');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ lotus.classList.add('in') }) });
+    setTimeout(function(){ lotus.classList.add('bloomed') },550);
+    setTimeout(function(){
+      showInvite(); lotus.classList.add('out');
+      revealFrom(function(){ cover.classList.add('gone'); cover.style.display='none'; lotus.classList.remove('on') });
+    },1500);
   }
   $('#openBtn').addEventListener('click',open);
   $('#openBtn').focus({preventScroll:true});
