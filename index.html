@@ -2,6 +2,8 @@
 <html lang="en" data-theme="maroon">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#46101a">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muskan &amp; Abhishek wedding invitation</title>
 <meta name="claude:search" content="An interactive Hindu wedding invitation from the Sharma family for Muskan and Abhishek. Guests open a cover with a Ganesh invocation, hear soft Indian classical music (sitar, bansuri, tanpura), watch flower petals fall, see a countdown, tap through the Mehendi, Glam Gala, Haldi, Marriage and Reception, open maps and save dates to Google Calendar. Marigold toran, diyas and lotus in blush pink and gold; also called an e-invite or shaadi card.">
@@ -161,7 +163,7 @@ body.opened #music{display:flex}
 
 
 /* themes */
-html[data-theme="maroon"]{color-scheme:dark;--bg:#46101a;--paper:#561823;--ink:#f8e8cc;--muted:#dcbb8c;--gold:#e5b866;--rose-soft:#6a2431;--rose-deep:#f2aaa2;--hl:#f3c97a;--kumkum:#b3261e;--cover1:#5a1824;--cover2:#33080f;--lotus:saturate(1.1)}
+:root,html[data-theme="maroon"]{background:#46101a;color-scheme:dark;--bg:#46101a;--paper:#561823;--ink:#f8e8cc;--muted:#dcbb8c;--gold:#e5b866;--rose-soft:#6a2431;--rose-deep:#f2aaa2;--hl:#f3c97a;--kumkum:#b3261e;--cover1:#5a1824;--cover2:#33080f;--lotus:saturate(1.1)}
 html[data-theme="saffron"]{--bg:#fff0d2;--paper:#fffaf0;--ink:#5a2a0c;--muted:#8a5a30;--gold:#c77d0a;--rose-soft:#ffdfa4;--rose-deep:#c2410c;--hl:#b3261e;--kumkum:#c2410c;--cover1:#fffaf0;--cover2:#ffd998;--lotus:hue-rotate(48deg) saturate(1.25)}
 html[data-theme="emerald"]{--bg:#0e3b31;--paper:#154a3e;--ink:#f6ecd0;--muted:#cfc196;--gold:#e2ba5c;--rose-soft:#1e5c4c;--rose-deep:#f2cb80;--hl:#f2cb80;--kumkum:#a4262c;--cover1:#165044;--cover2:#082820;--lotus:saturate(1.05)}
 html[data-theme="starry"]{--bg:#181540;--paper:#241f56;--ink:#f4eaff;--muted:#bdb2e4;--gold:#f1c96c;--rose-soft:#332c6c;--rose-deep:#f5a9ca;--hl:#f7d97c;--kumkum:#c2185b;--cover1:#2a2468;--cover2:#100e2e;--lotus:saturate(1.1)}
@@ -200,7 +202,7 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
       <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 20 V6 H31"/><path d="M20 20 H34 V31"/><path d="M20 20 V34 H9"/><path d="M20 20 H6 V9"/>
       </g>
-      <g fill="currentColor"><circle cx="11" cy="29" r="1.8"/><circle cx="29" cy="11" r="1.8"/><circle cx="11" cy="11" r="1.8" opacity="0"/></g>
+      <g fill="currentColor"><circle cx="12" cy="12" r="1.8"/><circle cx="28" cy="12" r="1.8"/><circle cx="12" cy="28" r="1.8"/><circle cx="28" cy="28" r="1.8"/></g>
     </symbol>
     <symbol id="diya" viewBox="0 0 40 40">
       <path d="M20 3 C27 12 26 20 20 23 C14 20 13 12 20 3Z" fill="#f59a1b"/>
@@ -216,10 +218,10 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
 <!-- COVER -->
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
   <div class="toran"></div>
-  <div class="strand" style="left:8%;animation-duration:5.6s"><i style="height:75px"></i></div>
+  <div class="strand" style="left:8%;animation-duration:5.6s"><i style="height:60px"></i></div>
   <div class="strand" style="left:20%;animation-duration:4.8s;animation-delay:-1.2s"><i style="height:30px"></i></div>
-  <div class="strand" style="right:20%;animation-duration:5.2s;animation-delay:-2s"><i style="height:45px"></i></div>
-  <div class="strand" style="right:8%;animation-duration:4.4s;animation-delay:-.6s"><i style="height:95px"></i></div>
+  <div class="strand" style="right:20%;animation-duration:5.2s;animation-delay:-2s"><i style="height:30px"></i></div>
+  <div class="strand" style="right:8%;animation-duration:4.4s;animation-delay:-.6s"><i style="height:60px"></i></div>
   <p class="ganesh deva">॥ श्री गणेशाय नमः ॥</p>
   <p class="pitru">With blessings of pitrus</p>
   <div class="om" aria-hidden="true">ॐ</div>
@@ -235,9 +237,9 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="toran"></div>
-  <div class="strand" style="left:6%;animation-duration:5.6s"><i style="height:45px"></i></div>
-  <div class="strand" style="left:17%;animation-duration:4.8s;animation-delay:-1.2s"><i style="height:15px"></i></div>
-  <div class="strand" style="right:17%;animation-duration:5.2s;animation-delay:-2s"><i style="height:25px"></i></div>
+  <div class="strand" style="left:6%;animation-duration:5.6s"><i style="height:60px"></i></div>
+  <div class="strand" style="left:17%;animation-duration:4.8s;animation-delay:-1.2s"><i style="height:30px"></i></div>
+  <div class="strand" style="right:17%;animation-duration:5.2s;animation-delay:-2s"><i style="height:30px"></i></div>
   <div class="strand" style="right:6%;animation-duration:4.4s;animation-delay:-.6s"><i style="height:60px"></i></div>
 
   <div class="wrap" id="heroTap">
@@ -252,11 +254,11 @@ body,#cover,.panel,.count div,.venue,.btn{transition:background-color .5s,color 
     <p class="dear rise" id="dear" style="--d:.1"></p>
     <p class="sub rise" style="--d:.15">Wedding Celebrations</p>
     <div class="couple rise" style="--d:.25">
-      <h2 class="names">Muskan</h2>
       <p class="rel">Granddaughter of</p>
       <p class="par">Late Chandra Shekhar Sharma &amp; Smt. Pushpa Sharma</p>
       <p class="rel">Daughter of</p>
       <p class="par">Pt. Sri Ajay Sharma &amp; Smt. Manju Sharma</p>
+      <h2 class="names" style="margin-top:18px">Muskan</h2>
       <div class="amp" aria-hidden="true">&amp;</div>
       <h2 class="names">Abhishek</h2>
       <p class="rel">Grandson of</p>
