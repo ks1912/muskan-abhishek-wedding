@@ -1,6 +1,6 @@
 # Muskan & Abhishek wedding invitation
 
-A single-page invitation. `index.html` is the whole site.
+A single-page invitation. `all-events.html` is the full invitation; `wedding.html`, `haldi.html` and `mehendi-glam-gala.html` are single-event versions. The root `index.html` is intentionally a "404" page.
 
 ## Put it online with GitHub Pages
 1. On github.com, create a new **public** repository (for example `muskan-abhishek-wedding`).
